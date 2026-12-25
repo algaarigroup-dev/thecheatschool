@@ -9,7 +9,7 @@ const FrenchFaq = () => (
     <div className="max-w-4xl mx-auto">
       <p className="text-sm tracking-[0.3em] uppercase text-foreground/60 font-secondary mb-3">Questions</p>
       <h2 className="font-primary font-bold text-4xl md:text-5xl leading-tight mb-8">
-        NCLC 7 and TCF Canada, answered
+        B2 French, answered
       </h2>
       <div className="flex flex-col border-t border-black">
         {FRENCH_FAQ.map(({ q, a }, i) => (

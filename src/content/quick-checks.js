@@ -1,0 +1,26 @@
+// One question at the top of each cheat sheet. The article then explains it.
+// { q, options, answer: index of the right option, why }
+export const QUICK_CHECKS = {
+  "autocad-shortcuts-cheat-sheet": { q: "You type CO in AutoCAD. What does it start?", options: ["Copy", "Circle", "Colour"], answer: 0, why: "CO starts Copy. Circle is just C." },
+  "revit-shortcuts-cheat-sheet": { q: "Which shortcut draws a wall in Revit?", options: ["W", "WA", "WL"], answer: 1, why: "Revit shortcuts use two letters. WA starts a wall." },
+  "boq-cheat-sheet-civil-engineering": { q: "How much does one metre of 12 mm steel bar weigh?", options: ["0.62 kg", "0.89 kg", "1.58 kg"], answer: 1, why: "12 x 12 / 162 = 0.89 kg per metre." },
+  "civil-engineering-interview-questions-freshers": { q: "At how many days is a concrete cube tested for its characteristic strength?", options: ["7 days", "14 days", "28 days"], answer: 2, why: "28 days. The 7 day test is only an early check." },
+  "civil-engineering-unit-conversion-cheat-sheet": { q: "One cubic metre is about how many cubic feet?", options: ["10.8", "27", "35.3"], answer: 2, why: "1 cubic metre is about 35.3 cubic feet. 10.8 is square feet in a square metre." },
+  "critical-path-method-cheat-sheet": { q: "A task has zero float and finishes 2 days late. What happens to the project?", options: ["Nothing", "It ends 1 day late", "It ends 2 days late"], answer: 2, why: "Zero float means no spare time, so the delay goes straight to the end date." },
+  "linkedin-profile-cheat-sheet-engineering-students": { q: "Which headline tells a recruiter more?", options: ["Aspiring engineer, passionate learner", "Civil engineering student | Revit, AutoCAD, BOQ"], answer: 1, why: "Recruiters search for skills. Nobody searches for passionate." },
+  "fresher-resume-cheat-sheet-engineers": { q: "Which resume line is stronger?", options: ["Worked on a residential building project", "Prepared the BOQ for a 2BHK house in Excel"], answer: 1, why: "It says what you did, on what, and with which tool." },
+  "site-internship-documentation-cheat-sheet": { q: "Which site photo will still help you in six months?", options: ["A wide shot of the site", "A close shot with the date, place and one line of notes"], answer: 1, why: "Without a note, you will not remember what the photo was meant to show." },
+  "tcf-cheat-sheet": { q: "You score 12 out of 20 in TCF writing. What level is that?", options: ["B1", "B2", "C1"], answer: 1, why: "10 to 13 out of 20 is B2." },
+  "french-connectors-cheat-sheet-tcf-writing": { q: "Which word means however?", options: ["donc", "cependant", "ainsi"], answer: 1, why: "Cependant shows contrast. Donc and ainsi show a result." },
+  "how-to-focus-while-studying-cheat-sheet": { q: "You slept badly. What suffers most the next day?", options: ["Reasoning", "Simple attention"], answer: 1, why: "In the research, simple attention took the biggest hit. That is why you miss things you would normally catch." },
+  "tcf-writing-tasks-cheat-sheet": { q: "What is the minimum length for TCF writing Task 1?", options: ["30 words", "60 words", "120 words"], answer: 1, why: "Task 1 needs 60 to 120 words." },
+  "tcf-speaking-tasks-cheat-sheet": { q: "Which speaking task gives you time to prepare?", options: ["Task 1", "Task 2", "Task 3"], answer: 1, why: "Only Task 2, and you get 2 minutes." },
+  "french-opinion-phrases-cheat-sheet": { q: "Je ne pense pas que ce ... utile.", options: ["est", "soit", "sera"], answer: 1, why: "Je ne pense pas que takes the subjunctive: soit." },
+  "french-questions-cheat-sheet": { q: "Which question is the most formal?", options: ["Vous ouvrez à quelle heure ?", "À quelle heure est-ce que vous ouvrez ?", "À quelle heure ouvrez-vous ?"], answer: 2, why: "Swapping the verb and the subject is the formal form." },
+  "passe-compose-vs-imparfait-cheat-sheet": { q: "Quand j'étais petit, je ... au foot tous les samedis.", options: ["jouais", "ai joué"], answer: 0, why: "A habit in the past takes the imparfait." },
+  "french-subjunctive-cheat-sheet": { q: "Il faut que tu ...", options: ["viens", "viennes", "viendras"], answer: 1, why: "Il faut que takes the subjunctive: viennes." },
+  "french-conditional-si-clauses-cheat-sheet": { q: "Si j'... le temps, je viendrais.", options: ["avais", "aurais", "ai"], answer: 0, why: "Never put the conditional right after si. Use the imparfait: avais." },
+  "french-pronouns-y-en-cheat-sheet": { q: "Tu as besoin de ce livre ? Oui, j'... ai besoin.", options: ["y", "en", "le"], answer: 1, why: "Avoir besoin de uses de, so the pronoun is en." },
+  "french-relative-pronouns-cheat-sheet": { q: "Le projet ... je parle commence lundi.", options: ["que", "dont", "qui"], answer: 1, why: "It is parler de, so you need dont." },
+  "french-false-friends-cheat-sheet": { q: "What is une librairie?", options: ["A library", "A bookshop"], answer: 1, why: "A library is une bibliothèque." },
+};

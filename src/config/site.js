@@ -4,9 +4,9 @@
 export const SITE = {
   name: "The Cheat School",
   url: "https://thecheatschool.in",
-  defaultTitle: "The Cheat School | Live Bootcamps for Engineers and NCLC 7 French",
+  defaultTitle: "The Cheat School | Live Bootcamps for Engineers and French Learners",
   defaultDescription:
-    "Live online programs with real deliverables: the Civil Cheatcamp, a 90 day civil engineering bootcamp, and the NCLC 7 Fast Track, French for Express Entry candidates.",
+    "Live online programs with real deliverables: the Civil Cheatcamp, a 90 day civil engineering bootcamp, and the French Fast Track, live classes on a 7 month plan to B2.",
   ogImage: "/og-image.png",
 };
 
@@ -26,15 +26,40 @@ export const whatsappLink = (message = "") =>
 export const GOOGLE_FORM_URL =
   "https://docs.google.com/forms/d/1scvsMHo5aHqM4sqUaatsb0cxmCEqV179kPoi2OvpkW8/viewform";
 
-// French NCLC 7 program. Edit contact and batch info here.
+// French program. Edit contact and batch info here.
 export const FRENCH = {
-  programName: "NCLC 7 Fast Track",
+  programName: "French Fast Track",
   // WhatsApp number for French enquiries (country code, no plus).
   // Defaults to the main number; set your own if UAE clients should reach you directly.
   whatsappE164: "919989520942",
   nextBatch: "", // e.g. "1 December 2026"; empty shows "Enrolling now"
-  factsCheckedOn: "October 2026",
+  factsCheckedOn: "December 2026",
+  // Program fee. Set priceAmount to 0 to hide the price everywhere on the site.
+  priceAmount: 6000,
+  priceCurrency: "AED",
 };
+
+// "6,000 AED", or "" when the price is hidden.
+export const FRENCH_PRICE = FRENCH.priceAmount
+  ? `${FRENCH.priceAmount.toLocaleString("en-US")} ${FRENCH.priceCurrency}`
+  : "";
+
+// Civil Cheatcamp fee, e.g. "15,000 INR". Leave empty to hide it.
+export const CIVIL_PRICE = "";
+
+// Real proof only: people who agreed to appear, in their own words.
+// Each section stays hidden until it has at least one entry.
+//   people: [{ name, role, quote, photo: "/people/name.webp", link }]
+//   video:  { src: "/video/class.mp4", poster: "/video/class.webp", caption }
+// Photo tip: a person looking towards the text sends the eye to the text.
+export const PROOF = {
+  french: { people: [], video: null },
+  civil: { people: [], video: null },
+};
+
+// Lines and shapes that follow the mouse in the page headers. Off, so the
+// headline has nothing competing with it. Set to true to bring them back.
+export const CURSOR_EFFECTS = false;
 
 // Next batch start date shown on the course page, e.g. "5 January 2027".
 // Leave empty to show "Admissions open".

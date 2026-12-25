@@ -40,6 +40,14 @@ const ArticleBody = ({ blocks }) => (
             </table>
           </div>
         );
+      if (b.sources)
+        return (
+          <ul key={i} className="mb-6 space-y-2">
+            {b.sources.map(([text, url]) => (
+              <li key={url}><a href={url} target="_blank" rel="noopener noreferrer" className="text-base underline underline-offset-4 hover:text-primary">{text}</a></li>
+            ))}
+          </ul>
+        );
       if (b.tip)
         return (
           <div key={i} className="flex gap-4 border-l-4 border-primary bg-light-grey rounded-r-lg p-5 my-8">
@@ -49,9 +57,9 @@ const ArticleBody = ({ blocks }) => (
         );
       if (b.cta)
         return (
-          <div key={i} className="mt-10 bg-primary text-white rounded-xl p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div key={i} className="mt-10 bg-black text-white rounded-xl p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <p className="text-lg font-medium">{b.cta.text}</p>
-            <Link to={b.cta.to} className="shrink-0 inline-flex items-center gap-2 bg-white text-primary px-5 py-3 rounded-lg font-semibold hover:gap-3 transition-all">
+            <Link to={b.cta.to} className="shrink-0 inline-flex items-center gap-2 bg-primary text-white px-5 py-3 rounded-lg font-semibold hover:bg-[#d63820] transition-colors">
               {b.cta.label} <ArrowRight className="w-4 h-4" />
             </Link>
           </div>

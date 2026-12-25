@@ -1,4 +1,4 @@
-import React, { Suspense, useState } from 'react';
+import React, { Suspense } from 'react';
 import Loader from './components/global/Loader';
 import { Outlet, ScrollRestoration, useLocation } from 'react-router-dom';
 import Navbar from './components/global/Navbar';
@@ -23,13 +23,11 @@ const RouteMetaApply = ({ path, meta }) => {
 };
 
 const Layout = () => {
-  const [isChatOpen, setIsChatOpen] = useState(false);
-
   return (
     <div>
       <RouteMeta />
       <ScrollRestoration />
-      <Navbar isChatOpen={isChatOpen} setIsChatOpen={setIsChatOpen} />
+      <Navbar />
       <main>
         <Suspense
           fallback={

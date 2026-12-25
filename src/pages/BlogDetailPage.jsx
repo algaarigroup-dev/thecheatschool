@@ -8,6 +8,8 @@ import Loader from '../components/global/Loader';
 import ErrorDisplay from '../components/global/ErrorDisplay';
 import usePageMeta from '../hooks/usePageMeta';
 import ArticleBody from '../content/ArticleBody';
+import QuickCheck from '../components/interactive/QuickCheck';
+import { QUICK_CHECKS } from '../content/quick-checks';
 
 const BlogDetailPage = () => {
   const { slug } = useParams();
@@ -131,6 +133,7 @@ const BlogDetailPage = () => {
 
         {}
         <div className="prose prose-lg max-w-none font-secondary text-foreground">
+          {blog.local && <QuickCheck key={slug} quiz={QUICK_CHECKS[slug]} />}
           {blog.local && <ArticleBody blocks={blog.blocks} />}
           {!blog.local && blog.body &&
           <PortableText

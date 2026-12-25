@@ -1,6 +1,26 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+/* Fonts are served from our own site, so no page waits on Google Fonts. */
+@font-face {
+  font-family: "Antonio";
+  font-weight: 100 700;
+  font-display: swap;
+  src: url("@fontsource-variable/antonio/files/antonio-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Oswald";
+  font-weight: 200 700;
+  font-display: swap;
+  src: url("@fontsource-variable/oswald/files/oswald-latin-wght-normal.woff2") format("woff2");
+}
+
 
 @custom-variant dark (&:is(.dark *));
 
@@ -154,8 +174,8 @@
   border-right: 12px solid var(--primary); /* triangle pointing LEFT */
 }
 
-/* NCLC checker sliders */
-.nclc-range {
+/* French level checker sliders */
+.level-range {
   -webkit-appearance: none;
   appearance: none;
   height: 6px;
@@ -163,14 +183,32 @@
   background: linear-gradient(to right, var(--primary) 0 var(--fill, 0%), color-mix(in oklab, var(--foreground) 15%, transparent) var(--fill, 0%) 100%);
   cursor: pointer;
 }
-.nclc-range:focus-visible { outline: 2px solid var(--primary); outline-offset: 6px; }
-.nclc-range::-webkit-slider-thumb {
+.level-range:focus-visible { outline: 2px solid var(--primary); outline-offset: 6px; }
+.level-range::-webkit-slider-thumb {
   -webkit-appearance: none;
   width: 22px; height: 22px; border-radius: 4px;
   background: var(--background); border: 2px solid var(--foreground);
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
 }
-.nclc-range::-moz-range-thumb {
+.level-range::-moz-range-thumb {
   width: 18px; height: 18px; border-radius: 4px;
   background: var(--background); border: 2px solid var(--foreground);
 }
+
+/* The only movement on the French page: the result reacts once per change. */
+@keyframes result-pop {
+  0% { transform: scale(0.85); }
+  60% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+.result-pop { display: inline-block; transform-origin: left center; animation: result-pop 0.35s ease-out 1; }
+@media (prefers-reduced-motion: reduce) { .result-pop { animation: none; } }
+
+/* Floor plan challenge */
+.plan-room { cursor: pointer; }
+.plan-room:hover rect { fill: #efefef; }
+.plan-room:focus { outline: none; }
+.plan-room:focus-visible rect { stroke: var(--primary); stroke-width: 14; }
+.plan-draw { stroke-dasharray: 260; animation: plan-draw 0.7s ease-out 1; }
+@keyframes plan-draw { from { stroke-dashoffset: 260; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .plan-draw { animation: none; } }

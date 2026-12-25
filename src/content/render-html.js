@@ -19,6 +19,7 @@ export const articleToHtml = (a) => {
           b.table.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("") +
           `</tbody></table>`
       );
+    else if (b.sources) parts.push(`<ul>${b.sources.map(([t, u]) => `<li><a href="${esc(u)}">${esc(t)}</a></li>`).join("")}</ul>`);
     else if (b.tip) parts.push(`<p><strong>Cheat code:</strong> ${esc(b.tip)}</p>`);
     else if (b.cta) parts.push(`<p>${esc(b.cta.text)} <a href="${esc(b.cta.to)}">${esc(b.cta.label)}</a></p>`);
   }

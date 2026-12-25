@@ -13,7 +13,7 @@ const docs = {
       ["Program delivery", "Programs are delivered live online on the published schedule. We may reschedule individual sessions for reasons beyond our control and will offer a replacement session or recording when we do."],
       ["Your responsibilities", "You agree to attend sessions, submit assignments honestly and treat mentors and other students with respect. Sharing paid course material outside the program is not permitted. We may remove a student for serious misconduct without refund."],
       ["Certificate", "A certificate of completion is issued only when all required assignments and deliverables are submitted by their deadlines. It certifies completion of our program and is not a university degree or government accreditation."],
-      ["Outcomes", "Project work and internship documentation are part of our engineering programs. We do not guarantee a job, placement, salary, exam score (including any TCF Canada result or NCLC level), visa, immigration or Express Entry outcome, or any other specific result."],
+      ["Outcomes", "Project work and internship documentation are part of our engineering programs. We do not guarantee a job, placement, salary, exam score, language level, admission, visa or immigration outcome, or any other specific result."],
       ["Refunds", "Refunds are governed by our Refund Policy."],
       ["Liability", "To the extent permitted by law, our total liability to you for any claim relating to a program is limited to the fee you paid for that program."],
       ["Governing law", `These terms are governed by the laws of India, and the courts of ${LEGAL.jurisdictionCity || "our registered city"} have jurisdiction.`],

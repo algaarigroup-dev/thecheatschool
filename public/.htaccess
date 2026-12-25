@@ -16,6 +16,13 @@ DirectorySlash Off
   # Drop trailing slashes (except the homepage) so each page has one URL
   RewriteRule ^(.+)/$ /$1 [L,R=301]
 
+  # Pages that moved
+  RewriteRule ^french-nclc-7(\.html)?$ /french-b2 [L,R=301]
+  RewriteRule ^blogs/tcf-canada-cheat-sheet(\.html)?$ /blogs/tcf-cheat-sheet [L,R=301]
+  RewriteRule ^blogs/tcf-canada-writing-tasks-cheat-sheet(\.html)?$ /blogs/tcf-writing-tasks-cheat-sheet [L,R=301]
+  RewriteRule ^blogs/tcf-canada-speaking-tasks-cheat-sheet(\.html)?$ /blogs/tcf-speaking-tasks-cheat-sheet [L,R=301]
+  RewriteRule ^blogs/express-entry-french-points-cheat-sheet(\.html)?$ /french-b2 [L,R=301]
+
   # Serve real files as they are (assets, images, sitemap)
   RewriteCond %{REQUEST_FILENAME} -f
   RewriteRule ^ - [L]

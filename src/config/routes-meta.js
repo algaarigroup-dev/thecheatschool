@@ -1,17 +1,18 @@
 import { FRENCH_FAQ } from "../content/french-faq.js";
+import { FRENCH } from "./site.js";
 
 // Per route SEO metadata. Used by pages at runtime and by
 // scripts/prerender-meta.mjs at build time to write static HTML per route.
 export const ROUTES_META = {
   "/": {
-    title: "The Cheat School | Live Bootcamps for Engineers and NCLC 7 French",
+    title: "The Cheat School | Live Bootcamps for Engineers and French Learners",
     description:
-      "Live online programs with real deliverables: the Civil Cheatcamp, a 90 day civil engineering bootcamp, and the NCLC 7 Fast Track, French for Express Entry candidates.",
+      "Live online programs with real deliverables: the Civil Cheatcamp, a 90 day civil engineering bootcamp, and the French Fast Track, live classes on a 7 month plan to B2.",
   },
   "/civil-engineering": {
     title: "Civil Cheatcamp | 90 Day Civil Engineering Bootcamp | The Cheat School",
     description:
-      "Go from beginner to job ready civil engineer in 90 days: AutoCAD, Revit, BIM, quantity surveying, project management, AI in construction, and internship documentation.",
+      "For civil engineering students and graduates: 90 days of live classes and real project work. AutoCAD, Revit, BIM, quantity surveying, project management, AI in construction, and internship documentation.",
   },
   "/ai-engineering": {
     title: "AI Engineering Bootcamp (Coming Soon) | The Cheat School",
@@ -19,25 +20,33 @@ export const ROUTES_META = {
       "Our AI Engineering bootcamp is launching soon. Get notified when admissions open.",
     noindex: true,
   },
-  "/french-nclc-7": {
-    title: "NCLC 7 in 7 Months | French for Express Entry | The Cheat School",
+  "/french-b2": {
+    title: "B2 French in 7 Months | Live Online Classes | The Cheat School",
     description:
-      "The NCLC 7 Fast Track: a live online French program that prepares Express Entry candidates for NCLC 7 on the TCF Canada, on a 7 month plan. Join from the UAE, India or anywhere.",
-    keywords: ["NCLC 7 French course", "TCF Canada preparation", "French for Express Entry", "NCLC 7 online", "TCF Canada Dubai", "French classes UAE Express Entry"],
+      "The French Fast Track: live online French classes on a 7 month plan to B2, with speaking and writing marked by a teacher. Join from the UAE, India or anywhere.",
+    keywords: ["B2 French course", "French classes online", "learn French Dubai", "French classes UAE", "TCF preparation", "live French classes"],
     jsonLd: {
       "@context": "https://schema.org",
       "@graph": [
         {
           "@type": "Course",
-          "@id": "https://thecheatschool.in/french-nclc-7#course",
-          name: "NCLC 7 Fast Track",
+          "@id": "https://thecheatschool.in/french-b2#course",
+          name: "French Fast Track",
           description:
-            "Live, instructor led online French program that prepares Express Entry candidates to reach NCLC 7 in all four TCF Canada skills: listening, reading, speaking and writing.",
-          url: "https://thecheatschool.in/french-nclc-7",
+            "Live, instructor led online French program on a 7 month plan to B2 in listening, reading, speaking and writing.",
+          url: "https://thecheatschool.in/french-b2",
           inLanguage: "fr",
-          educationalLevel: "NCLC 7 (TCF Canada)",
-          teaches: ["French listening", "French reading", "French speaking", "French writing", "TCF Canada exam strategy"],
+          educationalLevel: "B2 (CEFR)",
+          teaches: ["French listening", "French reading", "French speaking", "French writing", "TCF exam strategy"],
           timeRequired: "P7M",
+          ...(FRENCH.priceAmount && {
+            offers: {
+              "@type": "Offer",
+              category: "Paid",
+              price: FRENCH.priceAmount,
+              priceCurrency: FRENCH.priceCurrency,
+            },
+          }),
           provider: {
             "@type": "EducationalOrganization",
             name: "The Cheat School",
@@ -63,7 +72,7 @@ export const ROUTES_META = {
   "/blogs": {
     title: "Cheat Sheets for Engineering Students & French Learners | The Cheat School",
     description:
-      "Free cheat sheets: AutoCAD and Revit shortcuts, BOQ formulas, CPM scheduling, interview questions, resume and LinkedIn checklists, TCF Canada and Express Entry French points.",
+      "Free cheat sheets: AutoCAD and Revit shortcuts, BOQ formulas, CPM scheduling, interview questions, resume and LinkedIn checklists, French grammar and TCF exam guides.",
   },
   "/events": {
     title: "Events & Webinars | The Cheat School",
@@ -72,7 +81,7 @@ export const ROUTES_META = {
   "/contact-us": {
     title: "Contact & Register | The Cheat School",
     description:
-      "Register for the Civil Cheatcamp or the NCLC 7 Fast Track French program, or reach The Cheat School team in Hyderabad by phone, WhatsApp or email.",
+      "Register for the Civil Cheatcamp or the French Fast Track, or reach The Cheat School team in Hyderabad by phone, WhatsApp or email.",
   },
   "/terms": {
     title: "Terms of Service | The Cheat School",

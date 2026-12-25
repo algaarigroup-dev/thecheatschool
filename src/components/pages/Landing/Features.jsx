@@ -42,12 +42,11 @@ const Features = () => {
     <section className="py-20 bg-background relative overflow-hidden">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
         <div className="text-center mb-12 space-y-4">
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold font-primary">
-            A TYPICAL COURSE <span className="text-primary">VS</span> THE CHEAT SCHOOL
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold font-primary leading-tight">
+            Why do most courses leave you with nothing to show?
           </h2>
           <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto font-secondary">
-            College teaches you the theory. Online courses teach it again. We make
-            you use it, show it and explain it.
+            Because you only watched. Here is how the Civil Cheatcamp compares.
           </p>
         </div>
 
@@ -56,7 +55,7 @@ const Features = () => {
           <div className="grid grid-cols-[1fr_1.2fr_1.6fr] bg-black text-white font-primary text-lg">
             <div className="px-6 py-4"></div>
             <div className="px-6 py-4 text-white/60">Typical course</div>
-            <div className="px-6 py-4 bg-primary">The Cheat School</div>
+            <div className="px-6 py-4">Civil Cheatcamp</div>
           </div>
           {rows.map((r, i) => (
             <div

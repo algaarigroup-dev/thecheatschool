@@ -1,17 +1,17 @@
 // French cheat sheets, batch 2 (November 2026).
-// TCF Canada task formats checked against France Éducation International, November 2026.
+// TCF task formats checked against France Éducation International, November 2026.
 
 const D = "2026-11-12";
-const CTA = { text: "Practise every task with live feedback in our NCLC 7 Fast Track.", to: "/french-nclc-7", label: "See NCLC 7 in 7 Months" };
+const CTA = { text: "Practise every task with live feedback in our French Fast Track.", to: "/french-b2", label: "See B2 French in 7 Months" };
 
 export const FRENCH_ARTICLES_2 = [
   {
-    slug: "tcf-canada-writing-tasks-cheat-sheet",
-    title: "TCF Canada Writing Cheat Sheet: The 3 Tasks, Word Counts and a Plan for Each",
+    slug: "tcf-writing-tasks-cheat-sheet",
+    title: "TCF Writing Cheat Sheet: The 3 Tasks, Word Counts and a Plan for Each",
     description:
-      "TCF Canada expression écrite on one page: what each of the 3 tasks asks for, the exact word limits, how to split your 60 minutes, and a simple structure for every task.",
+      "TCF expression écrite on one page: what each of the 3 tasks asks for, the exact word limits, how to split your 60 minutes, and a simple structure for every task.",
     category: "French",
-    keywords: ["tcf canada writing", "tcf canada expression écrite", "tcf writing task 3", "tcf canada word count"],
+    keywords: ["tcf writing", "tcf expression écrite", "tcf writing task 3", "tcf word count"],
     date: D,
     body: [
       { p: "The writing section lasts 60 minutes and has 3 tasks. Each task has a minimum and a maximum word count. Miss either limit and that task can be marked as below A1, whatever the quality of your French. So the first rule is simple: count your words." },
@@ -35,12 +35,12 @@ export const FRENCH_ARTICLES_2 = [
     ],
   },
   {
-    slug: "tcf-canada-speaking-tasks-cheat-sheet",
-    title: "TCF Canada Speaking Cheat Sheet: The 3 Tasks, Timing and What to Say",
+    slug: "tcf-speaking-tasks-cheat-sheet",
+    title: "TCF Speaking Cheat Sheet: The 3 Tasks, Timing and What to Say",
     description:
-      "TCF Canada expression orale in 12 minutes: the guided interview, the role play with 2 minutes of preparation, and the opinion task, with ready to use phrases for each.",
+      "TCF expression orale in 12 minutes: the guided interview, the role play with 2 minutes of preparation, and the opinion task, with ready to use phrases for each.",
     category: "French",
-    keywords: ["tcf canada speaking", "tcf canada expression orale", "tcf speaking task 2", "tcf speaking task 3"],
+    keywords: ["tcf speaking", "tcf expression orale", "tcf speaking task 2", "tcf speaking task 3"],
     date: D,
     body: [
       { p: "The speaking test is a 12 minute face to face conversation with an examiner. It has 3 tasks, and only one of them gives you preparation time. Know the format so nothing surprises you." },
@@ -51,7 +51,7 @@ export const FRENCH_ARTICLES_2 = [
         ["Task 3: point of view", "The examiner asks a question on a general topic and you give and defend your opinion", "4 minutes 30, no preparation"],
       ] } },
       { h2: "Task 1: have your introduction ready" },
-      { ul: ["Je m'appelle ... et j'habite à ... depuis ... ans.", "Je travaille comme ... / Je suis ... de métier.", "Pendant mon temps libre, j'aime ...", "Je prépare ce test parce que je souhaite m'installer au Canada."] },
+      { ul: ["Je m'appelle ... et j'habite à ... depuis ... ans.", "Je travaille comme ... / Je suis ... de métier.", "Pendant mon temps libre, j'aime ...", "Je prépare ce test parce que je souhaite travailler en France."] },
       { h2: "Task 2: you ask, the examiner answers" },
       { p: "Use the 2 minutes to write 8 to 10 questions covering price, timing, place, conditions and options. Vary the question forms, and react to the answers." },
       { ul: ["Est-ce que vous pourriez me dire ... ?", "Combien coûte ... ? / Quels sont les horaires ?", "Est-il possible de ... ?", "Qu'est-ce qui est compris dans le prix ?", "D'accord, et si jamais ... ?"] },
@@ -91,12 +91,12 @@ export const FRENCH_ARTICLES_2 = [
     slug: "french-questions-cheat-sheet",
     title: "French Questions Cheat Sheet: 3 Ways to Ask and the Question Words You Need",
     description:
-      "How to ask questions in French: intonation, est-ce que and inversion, every question word, and polite forms for TCF Canada speaking Task 2.",
+      "How to ask questions in French: intonation, est-ce que and inversion, every question word, and polite forms for TCF speaking Task 2.",
     category: "French",
     keywords: ["french questions", "how to ask questions in french", "est-ce que", "tcf speaking task 2 questions"],
     date: D,
     body: [
-      { p: "In TCF Canada speaking Task 2, you lead the conversation by asking questions. Examiners listen for variety, so learn all three ways to form a question." },
+      { p: "In TCF speaking Task 2, you lead the conversation by asking questions. Examiners listen for variety, so learn all three ways to form a question." },
       { h2: "Three ways to ask the same question" },
       { table: { head: ["Form", "Example", "Register"], rows: [
         ["Intonation", "Vous ouvrez à quelle heure ?", "Informal, spoken"],
@@ -193,7 +193,7 @@ export const FRENCH_ARTICLES_2 = [
     keywords: ["french conditional", "si clauses french", "conditionnel présent", "phrases avec si"],
     date: D,
     body: [
-      { p: "The conditional does two jobs in the exam: talking about hypotheses (if I lived in Canada ...) and being polite (je voudrais, pourriez-vous). Both score points." },
+      { p: "The conditional does two jobs in the exam: talking about hypotheses (if I lived in Paris ...) and being polite (je voudrais, pourriez-vous). Both score points." },
       { h2: "How to form the present conditional" },
       { p: "Future stem plus the imparfait endings: -ais, -ais, -ait, -ions, -iez, -aient. Parler gives je parlerais, finir gives je finirais, prendre gives je prendrais." },
       { h2: "Irregular stems" },
@@ -210,7 +210,7 @@ export const FRENCH_ARTICLES_2 = [
       { h2: "The three si patterns" },
       { table: { head: ["Meaning", "Si clause", "Main clause", "Example"], rows: [
         ["Real possibility", "présent", "futur or présent", "Si j'ai le temps, je viendrai."],
-        ["Hypothesis now", "imparfait", "conditionnel présent", "Si j'habitais à Montréal, je parlerais français tous les jours."],
+        ["Hypothesis now", "imparfait", "conditionnel présent", "Si j'habitais à Paris, je parlerais français tous les jours."],
         ["Regret about the past", "plus-que-parfait", "conditionnel passé", "Si j'avais su, je serais venu."],
       ] } },
       { h2: "Polite phrases" },
@@ -230,7 +230,7 @@ export const FRENCH_ARTICLES_2 = [
     body: [
       { p: "Native speakers use y and en constantly. Learners avoid them and repeat nouns instead, which sounds heavy and costs fluency points. These two small words fix that." },
       { h2: "Y replaces" },
-      { ul: ["A place with à, en, chez, dans: Tu vas à Toronto ? Oui, j'y vais.", "à + a thing or idea: Tu penses à ton projet ? Oui, j'y pense.", "Not for people: je pense à ma mère becomes je pense à elle, not j'y pense."] },
+      { ul: ["A place with à, en, chez, dans: Tu vas à Lyon ? Oui, j'y vais.", "à + a thing or idea: Tu penses à ton projet ? Oui, j'y pense.", "Not for people: je pense à ma mère becomes je pense à elle, not j'y pense."] },
       { h2: "En replaces" },
       { ul: ["de + a thing or place: Tu viens de la banque ? Oui, j'en viens.", "A quantity: Tu as des enfants ? Oui, j'en ai deux.", "Partitives du, de la, des: Tu veux du café ? Oui, j'en veux.", "Verbs with de: Tu as besoin de ce livre ? Oui, j'en ai besoin."] },
       { h2: "Where they go" },
@@ -253,7 +253,7 @@ export const FRENCH_ARTICLES_2 = [
       { p: "Relative pronouns let you join two short sentences into one longer one. That is exactly what examiners mean by complex sentences, and it lifts both writing and speaking scores." },
       { h2: "The quick test" },
       { table: { head: ["Pronoun", "Replaces", "Example"], rows: [
-        ["qui", "The subject of the next verb", "J'ai un ami qui habite à Ottawa."],
+        ["qui", "The subject of the next verb", "J'ai un ami qui habite à Bruxelles."],
         ["que (qu')", "The direct object", "Le livre que je lis est passionnant."],
         ["dont", "A noun introduced by de", "Le projet dont je parle commence lundi. (parler de)"],
         ["où", "A place or a time", "La ville où je suis né. Le jour où je suis arrivé."],
@@ -305,7 +305,7 @@ export const FRENCH_ARTICLES_2 = [
         ["chance", "luck", "possibilité (chance)"],
         ["rente", "annuity, pension", "loyer (rent)"],
       ] } },
-      { tip: "For Canada, two to know: in Quebec, une fin de semaine is a weekend, and le souper is dinner." },
+      { tip: "Learn each one inside a short sentence. J'attends le bus is easier to remember than attendre on its own." },
       { cta: CTA },
     ],
   },

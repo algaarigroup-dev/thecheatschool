@@ -2,7 +2,7 @@ import { Minus, Plus } from 'lucide-react';
 import { useState } from 'react';
 
 const Faq = () => {
-  const [activeIndex, setActiveIndex] = useState(null);
+  const [activeIndex, setActiveIndex] = useState(0);
 
   const toggleFaq = (index) => {
     setActiveIndex((prevActiveIndex) => {
@@ -17,18 +17,18 @@ const Faq = () => {
   const items = [
   {
     question: "How is this different from an online course?",
-    answer: "Online courses give you videos and a certificate. We give you live classes, a real deliverable every month, weekly coach feedback and 1:1 communication coaching. You finish with a portfolio and a public track record, and the certificate is only issued once every deliverable is done."
+    answer: "Online courses give you videos and a certificate. We give you live classes and a coach who follows up. In the Civil Cheatcamp you also get a real deliverable every month, weekly feedback and 1:1 communication coaching. You finish with a portfolio and a public track record, and the certificate is only issued once every deliverable is done."
   },
   {
     question: "What courses do you offer?",
-    answer: "The Civil Cheatcamp, our 90 day civil engineering bootcamp, and the NCLC 7 Fast Track, a live French program for Express Entry candidates targeting NCLC 7 on the TCF Canada. Our AI Engineering bootcamp is launching soon; you can register your interest on its page."
+    answer: "The Civil Cheatcamp, our 90 day civil engineering bootcamp, and the French Fast Track, a live French program on a 7 month plan to B2. Our AI Engineering bootcamp is launching soon; you can register your interest on its page."
   },
   {
-    question: "What is the weekly schedule?",
+    question: "What is the Civil Cheatcamp weekly schedule?",
     answer: "Live classes run Sunday to Thursday, 2 PM to 4 PM IST, followed by a short daily reflection video. Friday and Saturday are off, or available for catch up. You also get weekly coach feedback."
   },
   {
-    question: "Is it suitable for beginners?",
+    question: "Is the Civil Cheatcamp suitable for beginners?",
     answer: "Yes. The Civil Cheatcamp starts from the basics and is built for engineering students in any year. No prior software experience is needed."
   },
   {
@@ -38,12 +38,12 @@ const Faq = () => {
 
 
   return (
-    <section className="mx-auto mt-20 grid max-w-6xl grid-cols-1 gap-4 p-4 md:grid-cols-2 md:gap-14 md:p-8">
+    <section className="mx-auto mt-20 mb-16 grid max-w-6xl grid-cols-1 gap-4 p-4 md:grid-cols-2 md:gap-14 md:p-8">
       <h2
         className="text-center text-4xl font-bold text-[#2b2b2b] md:text-left md:text-6xl"
         style={{ fontFamily: 'Antonio, sans-serif' }}>
         
-        Frequently Asked Questions
+        Questions people ask first
       </h2>
       <div>
         {items.map(({ question, answer }, idx) =>

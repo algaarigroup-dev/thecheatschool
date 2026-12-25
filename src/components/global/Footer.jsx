@@ -23,9 +23,8 @@ const Footer = () => {
             THE CHEAT SCHOOL
           </p>
           <p className="text-gray-300 font-teritiary text-[15px] leading-relaxed">
-            Empowering students with the right resources and a community that
-            grows together. Learn smarter, collaborate better, and achieve more
-            with The Cheat School.
+            Live online programs for civil engineers and French learners. Real work, real deadlines and a coach
+            who follows up.
           </p>
 
           <div className="flex gap-4 mt-4">
@@ -67,7 +66,7 @@ const Footer = () => {
             {[
             { name: "Home", path: "/" },
             { name: "Civil Cheatcamp", path: "/civil-engineering" },
-            { name: "French (NCLC 7)", path: "/french-nclc-7" },
+            { name: "French (B2)", path: "/french-b2" },
             { name: "Blogs", path: "/blogs" },
             { name: "Events", path: "/events" },
             { name: "Contact Us", path: "/contact-us" },
