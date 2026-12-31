@@ -13,7 +13,7 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:1080px;margin:0 auto;padding:32px 20px 64px;display:grid;gap:22px}
+main{max-width:760px;margin:0 auto;padding:32px 20px 64px;display:grid;gap:22px}
 h1{font-size:clamp(26px,5vw,38px);line-height:1.12;letter-spacing:-.02em;margin:0;text-wrap:balance}
 h2{font-size:18px;margin:0 0 10px}
 .lead{margin:10px 0 0;color:var(--mute);max-width:62ch}.lead b{color:var(--fg)}
@@ -35,7 +35,7 @@ summary .c{width:9px;height:9px;border-right:2px solid var(--mute);border-bottom
 details[open] .c{transform:rotate(-135deg)}
 .body{border-top:1px solid var(--line);padding:4px 16px 12px}
 .list{max-height:520px;overflow:auto}
-.row{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) minmax(0,1.5fr);gap:4px 18px;padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.r{text-align:right}.row{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:4px 18px;padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 .row:last-child{border:0}.row a{color:inherit;text-underline-offset:3px}.row b{font-weight:600}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:20px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}
@@ -45,7 +45,7 @@ thead th{border:0;padding-top:0}th:first-child,td:first-child{text-align:left;pa
 .step{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.step:first-child{border:0;padding-top:0}
 #find{margin:10px 0 4px}
 .link{background:none;color:var(--mute);padding:4px 0;font-weight:400;text-decoration:underline;text-underline-offset:3px}
-@media(max-width:640px){.row{grid-template-columns:1fr}summary{grid-template-columns:50px 1fr 14px}summary .n{font-size:27px}}
+@media(max-width:640px){summary{grid-template-columns:50px 1fr 14px}summary .n{font-size:27px}}
 </style>
 </head>
 <body>
@@ -55,13 +55,10 @@ thead th{border:0;padding-top:0}th:first-child,td:first-child{text-align:left;pa
 <form id="f"><input id="code" type="password" autocomplete="current-password" aria-label="Passcode" required autofocus><button>Open</button><p id="err" role="alert"></p></form>
 </section>
 <main id="app" hidden>
-<header><h1>Samie job search board</h1><p class="lead" id="lead"></p><p class="small" id="when"></p></header>
+<header><h1>Samie job search</h1><p class="lead">Press a line to see the list.</p><p class="small" id="when"></p></header>
 <section class="mods" id="mods"></section>
-<div class="two">
-<section class="card"><h2>Which method gets replies</h2><div class="scroll"><table><thead><tr><th>Method</th><th>Sent</th><th>Receipts</th><th>Bounced</th><th>Personal replies</th></tr></thead><tbody id="meth"></tbody></table></div><p class="small">A receipt is an automatic confirmation email.</p></section>
 <section class="card"><h2>What to do next</h2><div id="steps"></div></section>
-</div>
-<p class="small">Salaries marked as a job site estimate did not come from the employer. <button class="link" id="out">Lock this board</button></p>
+<p class="small"><button class="link" id="out">Lock this board</button></p>
 </main>
 <script>
 const SRC='https://raw.githubusercontent.com/algaarigroup-dev/thecheatschool/samie-data/samie.json';
@@ -77,25 +74,22 @@ async function load(code){
   let p;try{p=await crypto.subtle.decrypt({name:'AES-GCM',iv:un(j.iv)},key,un(j.data))}catch{throw new Error('code')}
   return JSON.parse(new TextDecoder().decode(p));
 }
-const app=x=>{const [m,t,c,l,s,b,st,r,n,u]=x,row=mk('div','row'),a=mk('div'),p=mk('div'),q=mk('div');
+const app=(x,why)=>{const [m,t,c,l,s,b,st,r,n,u]=x,row=mk('div','row'),a=mk('div'),p=mk('div','r');
   let h=mk('b','',t);if(/^https:\/\//.test(u)){h=mk('a');h.href=u;h.target='_blank';h.rel='noopener noreferrer';h.append(mk('b','',t))}
-  a.append(h,mk('div','small',[c,l,m].filter(Boolean).join(', ')));
-  p.append(mk('div','',s==='Not stated'?'Salary not stated':'AED '+s),mk('div','small',b));q.append(mk('div','',n),mk('div','small',r));row.append(a,p,q);return row};
-const mail=x=>{const row=mk('div','row'),a=mk('div');a.append(mk('b','',x[0]),mk('div','small',x[1]));row.append(a,mk('div','',x[2]),mk('div','small',x[3]));return row};
+  a.append(h,mk('div','small',[c,l].filter(Boolean).join(', ')));
+  p.append(s==='Not stated'?mk('div','small','Salary not stated'):mk('div','','AED '+s+(b==='Job site estimate'?' (estimate)':'')));if(why)p.append(mk('div','small',why));row.append(a,p);return row};
+const mail=(x,why)=>{const row=mk('div','row'),a=mk('div'),p=mk('div','r');a.append(mk('b','',x[0]),mk('div','small',x[1]));p.append(mk('div','',x[2]));if(why)p.append(mk('div','small',why));row.append(a,p);return row};
 function draw(d){
   const open=[...document.querySelectorAll('#mods details[open]')].map(e=>e.dataset.k);
-  const ap=d.apps.filter(x=>x[6]==='Applied'),out=d.queue.filter(x=>['Sent','Bounced','Replied','Follow up drafted'].includes(x[2])),rep=out.filter(x=>x[2]==='Replied'),bo=out.filter(x=>x[2]==='Bounced');
+  const ap=d.apps.filter(x=>x[6]==='Applied'),out=d.queue.filter(x=>['Sent','Bounced','Replied','Follow up drafted'].includes(x[2])),rep=out.filter(x=>x[2]==='Replied');
   const isRep=x=>x[7]&&!['Receipt only','No receipt yet'].includes(x[7]);
-  const lead=$('lead');lead.replaceChildren(mk('b','',ap.length),' online applications and ',mk('b','',out.length),' emails are out. Personal replies so far: ',mk('b','',rep.length+ap.filter(isRep).length),'. Press any line to open it.');
   $('when').textContent='Updated '+new Date(d.at).toLocaleString('en-GB',{timeZone:'Asia/Dubai',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' Dubai time';
-  const by=m=>ap.filter(x=>x[0]===m),need=d.apps.filter(x=>x[6]==='Needs an answer'),todo=d.apps.filter(x=>x[6]==='To apply');
-  const mods=[['indeed','Applied on Indeed','Titles, salaries and what happens next',by('Indeed').map(app)],['web','Applied on company websites','Employer and recruiter career pages',by('Company website').map(app)],['mail','Emails sent',bo.length+' bounced because the address was wrong or blocked',out.map(mail)],['rep','Personal replies received','Automatic receipts are not counted here',rep.map(mail).concat(ap.filter(isRep).map(app))],['need','Waiting for his answer','Not submitted yet: the form asks something only he knows',need.map(app)],['todo','Best jobs still to apply for','15,000 or more, login needed',todo.map(app)]];
-  $('mods').replaceChildren(...mods.map(([k,t,s,rows],i)=>{const e=mk('details');e.dataset.k=k;e.open=open.length?open.includes(k):i===0;const u=mk('summary'),w=mk('span');w.append(mk('div','t',t),mk('div','small',s));u.append(mk('span','n',rows.length),w,mk('span','c'));const b=mk('div','body'),l=mk('div','list');l.append(...(rows.length?rows:[mk('p','small','Nothing here right now.')]));
+  const web=x=>!['Indeed','Workable'].includes(x[0]),by=m=>ap.filter(x=>x[0]===m).map(x=>app(x)),todo=d.apps.filter(x=>x[6]!=='Applied');
+  const mods=[['indeed','Applied on Indeed',by('Indeed')],['workable','Applied on Workable',by('Workable')],['web','Applied on company websites',ap.filter(web).map(x=>app(x))],['mail','Emails sent',out.map(x=>mail(x))],['rep','Replies from a real person',rep.map(x=>mail(x,x[3])).concat(ap.filter(isRep).map(x=>app(x,x[7])))],['todo','Still to apply',todo.map(x=>app(x,x[8]))]];
+  $('mods').replaceChildren(...mods.map(([k,t,rows])=>{const e=mk('details');e.dataset.k=k;e.open=open.length?open.includes(k):false;const u=mk('summary'),w=mk('span','t',t);u.append(mk('span','n',rows.length),w,mk('span','c'));const b=mk('div','body'),l=mk('div','list');l.append(...(rows.length?rows:[mk('p','small','Nothing here right now.')]));
     if(k==='mail'){const f=mk('input');f.id='find';f.type='search';f.placeholder='Search company or role';f.setAttribute('aria-label','Search emails');f.oninput=()=>{const v=f.value.toLowerCase();rows.forEach(r=>r.hidden=!r.textContent.toLowerCase().includes(v))};b.append(f)}
     b.append(l);e.append(u,b);return e}));
-  const line=(n,a,b,c,e)=>{const r=mk('tr');[n,a,b,c,e].forEach(v=>r.append(mk('td','',v)));return r};
-  $('meth').replaceChildren(line('Email',out.length,out.filter(x=>/auto(matic)? reply/i.test(x[3])).length,bo.length,rep.length),...[...new Set(ap.map(x=>x[0]))].map(m=>{const r=by(m);return line(m,r.length,r.filter(x=>x[7]&&x[7]!=='No receipt yet').length,0,r.filter(isRep).length)}));
-  $('steps').replaceChildren(...d.steps.map(([w,t,who,why])=>{const r=mk('div','step'),b=mk('div');b.append(mk('div','',t),mk('div','small',who+(why?'. '+why:'')));r.append(mk('div','small',w),b);return r}));
+  $('steps').replaceChildren(...d.steps.map(([w,t,who,why])=>{const r=mk('div','step'),b=mk('div');b.append(mk('div','',t));r.append(mk('div','small',w),b);return r}));
 }
 async function open(code,quiet){
   try{const d=await load(code);store.set(code);draw(d);$('lock').hidden=true;$('app').hidden=false;$('err').textContent='';return true}
