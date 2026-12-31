@@ -13,6 +13,10 @@ DirectorySlash Off
   RewriteCond %{HTTPS} off
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
+  # samie.thecheatschool.in opens the private board
+  RewriteCond %{HTTP_HOST} ^samie\. [NC]
+  RewriteRule ^$ /samie.html [L]
+
   # Drop trailing slashes (except the homepage) so each page has one URL
   RewriteRule ^(.+)/$ /$1 [L,R=301]
 
